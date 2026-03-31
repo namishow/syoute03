@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：小国の誕生と邪馬台国</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Noto+Sans+JP', sans-serif;
+            background-color: #fef2f2; /* 邪馬台国の神秘的なイメージ */
+            background-image: url("https://www.transparenttextures.com/patterns/paper.png");
+        }
+
+        .ancient-card {
+            max-width: 650px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 8px solid #b91c1c;
+        }
+
+        .title-font {
+            font-family: 'Noto+Serif+JP', serif;
+        }
+
+        .option-btn {
+            transition: all 0.2s ease;
+            border: 2px solid #f3f4f6;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #f87171;
+            background-color: #fff1f1;
+            transform: translateX(5px);
+        }
+
+        .correct {
+            background-color: #10b981 !important;
+            color: white !important;
+            border-color: #059669 !important;
+        }
+
+        .incorrect {
+            background-color: #ef4444 !important;
+            color: white !important;
+            border-color: #dc2626 !important;
+        }
+
+        .feedback-pop {
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 flex items-center justify-center">
+
+    <div class="ancient-card w-full">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-red-900 title-font">小国の誕生と邪馬台国</h1>
+            <p class="text-sm text-red-700 mt-1 font-bold">― 中国の史料から探る日本の夜明け ―</p>
+        </div>
+
+        <!-- Progress -->
+        <div class="mb-6">
+            <div class="flex justify-between text-xs font-bold text-red-800 mb-2">
+                <span id="progress-text">第 1 問 / 12</span>
+                <span id="score-text">正解: 0</span>
+            </div>
+            <div class="w-full bg-red-100 rounded-full h-2">
+                <div id="progress-bar" class="bg-red-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Body -->
+        <div id="quiz-content">
+            <div id="question" class="text-lg font-bold text-gray-800 mb-6 leading-relaxed">
+                読み込み中...
+            </div>
+            <div id="options" class="space-y-3">
+                <!-- Buttons here -->
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden text-center">
+            <div class="text-6xl mb-4">📜</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2 title-font">考査終了</h2>
+            <p id="final-result" class="text-xl font-bold text-red-700 mb-6"></p>
+            <div id="commentary" class="text-gray-600 mb-8 text-sm px-4"></div>
+            <button onclick="location.reload()" class="bg-red-700 text-white px-8 py-3 rounded-full font-bold hover:bg-red-800 shadow-lg transition">
+                もう一度修行する
+            </button>
+        </div>
+
+        <!-- Feedback Message -->
+        <div id="message" class="hidden mt-6 p-4 rounded-lg text-center font-bold feedback-pop"></div>
+    </div>
+
+    <!-- Audio Effects -->
+    <audio id="sound-success" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+    <audio id="sound-fail" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3"></audio>
+
+    <script>
+        const quizData = [
+            {
+                q: "紀元前1世紀の日本の様子が記されている、班固によって書かれた書物は何ですか？",
+                o: ["『後漢書』東夷伝", "『魏志』倭人伝", "『漢書』地理志", "『日本書紀』"],
+                a: 2
+            },
+            {
+                q: "『漢書』地理志によると、当時の倭人は何余国に分かれていたと記されていますか？",
+                o: ["30余国", "50余国", "100余国", "300余国"],
+                a: 2
+            },
+            {
+                q: "『漢書』地理志で、倭人が定期的に使いを送り届けていた場所はどこですか？",
+                o: ["楽浪郡", "帯方郡", "洛陽", "長安"],
+                a: 0
+            },
+            {
+                q: "紀元57年、後漢の光武帝から金印を授けられたのはどこの国王ですか？",
+                o: ["邪馬台国王", "奴国王", "伊都国王", "末盧国王"],
+                a: 1
+            },
+            {
+                q: "奴国王が授かった金印には、何という5文字が刻まれていましたか？",
+                o: ["親魏倭王印", "漢委奴国王", "倭王帥升印", "漢倭奴国王"],
+                a: 1
+            },
+            {
+                q: "107年、後漢の安帝に「生口160人」を献じた倭国王の名前は何ですか？",
+                o: ["難升米", "卑弥呼", "壱与", "帥升"],
+                a: 3
+            },
+            {
+                q: "3世紀の日本の様子が詳しく記されている、陳寿によって書かれた書物は何ですか？",
+                o: ["『後漢書』東夷伝", "『魏志』倭人伝", "『漢書』地理志", "『隋書』倭国伝"],
+                a: 1
+            },
+            {
+                q: "卑弥呼が魏の皇帝（明帝）に使いを送ったのは西暦何年ですか？",
+                o: ["57年", "107年", "239年", "266年"],
+                a: 2
+            },
+            {
+                q: "魏から卑弥呼に与えられた称号は何ですか？",
+                o: ["倭国王", "親魏倭王", "漢委奴国王", "大倭"],
+                a: 1
+            },
+            {
+                q: "邪馬台国の官職で、諸国を監視するために「伊都国」に常駐していた役職を何といいますか？",
+                o: ["大人", "下戸", "一大率", "卑狗"],
+                a: 2
+            },
+            {
+                q: "卑弥呼の死後、再び起こった争乱を鎮めるために王として立てられた女性（宗女）は誰ですか？",
+                o: ["壱与", "難升米", "帥升", "額田王"],
+                a: 0
+            },
+            {
+                q: "邪馬台国の所在地について、近年注目の箸墓古墳があることから有力視されている説は？",
+                o: ["九州説", "近畿説", "関東説", "四国説"],
+                a: 1
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let active = true;
+
+        const qEl = document.getElementById('question');
+        const optEl = document.getElementById('options');
+        const msgEl = document.getElementById('message');
+        const progBar = document.getElementById('progress-bar');
+        const progText = document.getElementById('progress-text');
+        const scoreText = document.getElementById('score-text');
+        const sSuccess = document.getElementById('sound-success');
+        const sFail = document.getElementById('sound-fail');
+
+        function loadQuestion() {
+            active = true;
+            const data = quizData[currentQ];
+            qEl.innerText = data.q;
+            optEl.innerHTML = '';
+            msgEl.classList.add('hidden');
+
+            data.o.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left p-4 rounded-xl font-bold text-gray-700 bg-gray-50';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i);
+                optEl.appendChild(btn);
+            });
+
+            progText.innerText = `第 ${currentQ + 1} 問 / ${quizData.length}`;
+            progBar.style.width = `${(currentQ / quizData.length) * 100}%`;
+        }
+
+        function checkAnswer(idx) {
+            if (!active) return;
+            active = false;
+
+            const correct = quizData[currentQ].a;
+            const btns = optEl.getElementsByTagName('button');
+
+            if (idx === correct) {
+                btns[idx].classList.add('correct');
+                score++;
+                scoreText.innerText = `正解: ${score}`;
+                showFeedback("天晴れ！正解です。", "bg-green-100 text-green-700");
+                sSuccess.play().catch(() => {});
+            } else {
+                btns[idx].classList.add('incorrect');
+                btns[correct].classList.add('correct');
+                showFeedback(`不覚！正解は「${quizData[currentQ].o[correct]}」でした。`, "bg-red-100 text-red-700");
+                sFail.play().catch(() => {});
+            }
+
+            setTimeout(() => {
+                currentQ++;
+                if (currentQ < quizData.length) {
+                    loadQuestion();
+                } else {
+                    showFinalResult();
+                }
+            }, 1800);
+        }
+
+        function showFeedback(txt, cls) {
+            msgEl.innerText = txt;
+            msgEl.className = `mt-6 p-4 rounded-lg text-center font-bold feedback-pop ${cls}`;
+            msgEl.classList.remove('hidden');
+        }
+
+        function showFinalResult() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            progBar.style.width = "100%";
+            const screen = document.getElementById('result-screen');
+            screen.classList.remove('hidden');
+
+            document.getElementById('final-result').innerText = `${quizData.length}問中 ${score}問 正解`;
+            
+            let eval = "";
+            const ratio = score / quizData.length;
+            if (ratio === 1) eval = "素晴らしい！邪馬台国のことは君に聞けば間違いなしだ。";
+            else if (ratio >= 0.8) eval = "お見事！あともう少しで完璧だ。史料の年号も完璧にしよう。";
+            else if (ratio >= 0.6) eval = "合格点！間違えた箇所の史料名（漢書・後漢書・魏志）を確認しよう。";
+            else eval = "もう一度プリントを読み返して、各国の王と中国の関わりを整理してみよう。";
+
+            document.getElementById('commentary').innerText = eval;
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
